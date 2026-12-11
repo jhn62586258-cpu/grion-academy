@@ -81,7 +81,7 @@ function buildTranscript(messages = []) {
 
 async function callGemini({ apiKey, systemInstruction, contents, jsonSchema }) {
   const host = ['generativelanguage', 'googleapis', 'com'].join('.');
-  const path = '/v1beta/models/gemini-2.5-flash:generateContent';
+  const path = '/v1beta/models/gemini-3.5-flash-lite:generateContent';
   const endpoint = `https://${host}${path}?key=${encodeURIComponent(apiKey)}`;
   const body = {
     systemInstruction: { parts: [{ text: systemInstruction }] },
