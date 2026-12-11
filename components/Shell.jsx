@@ -77,11 +77,11 @@ export default function Shell() {
       <Header subtitle={SUBTITLES[tab]} />
 
       {isAdmin && (
-        <div className="px-4 pt-3">
+        <div className="px-3 pt-3">
           <button
             type="button"
             onClick={() => setOpenCounseling(true)}
-            className="btn-3d btn-green w-full font-display text-lg"
+            className="btn-3d btn-green w-full font-display text-xl tracking-wide"
           >
             📡 그리온 무전 상담실 입장하기
           </button>
