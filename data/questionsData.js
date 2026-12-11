@@ -276,8 +276,14 @@ export const LESSONS = [
     },
   },
 ];
+// 라운드 메타 정보 (순서 고정)
 export const ROUND_META = [
-  { key: 'match', title: '1라운드 · 성구 짝짓기', desc: '핵심 말씀과 주제를 연결해요' },
-  { key: 'fill', title: '2라운드 · 빈칸 조립', desc: '중요 단어 카드를 채워 넣어요' },
-  { key: 'scenario', title: '3라운드 · 핵심 문답', desc: '교사 필수 원리를 확인해요' },
+  { key: 'match', title: '성구-주제 짝짓기', guide: '성경 구절과 핵심 주제를 올바르게 짝지어 연결하세요!' },
+  { key: 'fill', title: '말씀 빈칸 조립', guide: '빈칸에 들어갈 말씀 조각을 골라 문장을 완성하세요!' },
+  { key: 'scenario', title: '실전 상황 문답', guide: '교육 현장에서 만날 상황에 말씀으로 답해 보세요!' },
 ];
+
+// 교안 하나의 총 문항 수 (진행 바 계산용)
+export function unitCounts(lesson) {
+  return ROUND_META.map((r) => (lesson.rounds[r.key] || []).length);
+}
