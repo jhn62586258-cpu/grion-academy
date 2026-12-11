@@ -85,7 +85,6 @@ export default function Shell() {
             📡 그리온 무전 상담실 입장하기
           </button>
         </div>
-      )}
 
       <div className="pb-32">
         {tab === 'train' && <TrainingTab onStart={setActiveLesson} onGoShop={() => setTab('px')} />}
