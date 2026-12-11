@@ -76,7 +76,6 @@ export default function Shell() {
     <div className="app-frame bg-gradient-to-b from-[#bfe8ff] via-[#e6f6ff] to-[#e9f7d6]">
       <Header subtitle={SUBTITLES[tab]} />
 
-      {isAdmin && (
         <div className="px-3 pt-3">
           <button
             type="button"
