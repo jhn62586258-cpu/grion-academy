@@ -276,3 +276,8 @@ export const LESSONS = [
     },
   },
 ];
+export const ROUND_META = [
+  { key: 'match', title: '1라운드 · 성구 짝짓기', desc: '핵심 말씀과 주제를 연결해요' },
+  { key: 'fill', title: '2라운드 · 빈칸 조립', desc: '중요 단어 카드를 채워 넣어요' },
+  { key: 'scenario', title: '3라운드 · 핵심 문답', desc: '교사 필수 원리를 확인해요' },
+];
