@@ -81,9 +81,9 @@ export default function Shell() {
           <button
             type="button"
             onClick={() => setOpenCounseling(true)}
-            className="w-full rounded-2xl border-2 border-[#111827] bg-[#111827] px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-gray-800"
+            className="w-full rounded-2xl border-[3px] border-[#3b8a2a] bg-[#4fa83b] px-4 py-3 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#3f8e2e]"
           >
-            🧠 마음결 상담 코칭 스튜디오 열기 (관리자 전용)
+            📡 그리온 무전 상담실 입장하기 (교신 코칭)
           </button>
         </div>
       )}
