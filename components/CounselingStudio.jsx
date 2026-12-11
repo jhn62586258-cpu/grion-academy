@@ -15,7 +15,7 @@ import {
   Loader2,
 } from 'lucide-react';
 
-const ENNEAGRAM_NUMS =;
+const ENNEAGRAM_NUMS = Array.from({ length: 9 }, (_, i) => i + 1);
 const ENNEAGRAM_SHORT = {
   1: '1 개혁',
   2: '2 조력',
