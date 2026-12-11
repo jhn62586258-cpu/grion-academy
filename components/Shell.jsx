@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useApp } from '@/lib/AppContext';
+import { ADMIN_NICK } from '@/lib/db';
 import BottomNav from './BottomNav';
 import Grion from './Grion';
 import { Header } from './Header';
@@ -13,6 +14,7 @@ import RankingTab from './RankingTab';
 import ShopTab from './ShopTab';
 import LettersTab from './LettersTab';
 import LessonRunner from './quiz/LessonRunner';
+import CounselingStudio from './CounselingStudio';
 
 function Splash() {
   return (
@@ -34,8 +36,8 @@ export default function Shell() {
   const { status, user, logout, toastMsg } = useApp();
   const [tab, setTab] = useState('train');
   const [activeLesson, setActiveLesson] = useState(null);
+  const [openCounseling, setOpenCounseling] = useState(false);
 
-  // 서버에서 내 문서가 사라진 경우(관리자가 삭제 등) 안전하게 로그아웃
   useEffect(() => {
     if (status === 'ready' && user === null) logout();
   }, [status, user, logout]);
@@ -50,6 +52,15 @@ export default function Shell() {
   );
   if (!user) return <Splash />;
 
+  if (openCounseling) {
+    return (
+      <>
+        <CounselingStudio onBack={() => setOpenCounseling(false)} />
+        <Toast message={toastMsg} />
+      </>
+    );
+  }
+
   if (activeLesson) {
     return (
       <>
@@ -59,9 +70,24 @@ export default function Shell() {
     );
   }
 
+  const isAdmin = user?.nickname === ADMIN_NICK || user?.classId === '관리자';
+
   return (
     <div className="app-frame bg-gradient-to-b from-[#bfe8ff] via-[#e6f6ff] to-[#e9f7d6]">
       <Header subtitle={SUBTITLES[tab]} />
+
+      {isAdmin && (
+        <div className="px-4 pt-3">
+          <button
+            type="button"
+            onClick={() => setOpenCounseling(true)}
+            className="w-full rounded-2xl border-2 border-[#111827] bg-[#111827] px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-gray-800"
+          >
+            🧠 마음결 상담 코칭 스튜디오 열기 (관리자 전용)
+          </button>
+        </div>
+      )}
+
       <div className="pb-32">
         {tab === 'train' && <TrainingTab onStart={setActiveLesson} onGoShop={() => setTab('px')} />}
         {tab === 'hq' && <RankingTab />}
